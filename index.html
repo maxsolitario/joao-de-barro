@@ -4883,7 +4883,7 @@ function init(){
     if(bind==='set:title'||bind==='set:description') updateSeoPreview();
     if(bind==='set:animations') toast(value?'Animações ligadas — abra a Prévia e role a página para ver.':'Animações desligadas. O site fica parado e direto.');
     if(el.type==='range'){ const lab=el.parentElement.querySelector('[data-range-val]'); if(lab) lab.textContent=value; }
-    const rerender = el.type==='checkbox'||el.tagName==='SELECT'||el.type==='color'
+    const rerender = el.type==='checkbox'||el.tagName==='SELECT'||(el.type==='color'&&e.type==='change')
       || (e.type==='change'&&(bind.indexOf('set:pix')===0||bind.indexOf('cpn:')===0));
     bindChanged(false);
     if(rerender) setTimeout(()=>{ if(curTab==='loja'&&shopEditingId) renderPanel(); else if(curTab==='tema'||curTab==='publicar'||curTab==='loja') renderPanel(); renderInspector(); },650);
